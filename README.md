@@ -336,7 +336,7 @@ git add .
 git status                                  :: make sure .env and .venv are NOT listed
 git commit -m "LIBRORA: SQL Server reading analytics dashboard"
 git branch -M main
-git remote add origin https://github.com/<your-username>/librora.git
+git remote add origin https://github.com/Murari1104/library_management.git
 git push -u origin main
 ```
 
@@ -361,7 +361,7 @@ git push
 ```bat
 :: 1. Install: SQL Server (Express), Python 3.10+ (tick "Add to PATH"), ODBC Driver 18, Git
 :: 2. Get the code
-git clone https://github.com/<your-username>/librora.git
+git clone https://github.com/Murari1104/library_management.git
 cd librora
 :: 3. Set up and run
 setup.bat

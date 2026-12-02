@@ -53,9 +53,9 @@ Things you do **not** need to worry about on the office laptop:
 ### Step A — get the project from GitHub
 
 1. Open the repository page on github.com → green **Code** button → **Download ZIP**.
-2. Right-click the ZIP → **Extract All** → extract to `C:\Users\<you>\Documents\`. You get a folder like `librora-main`.
+2. Right-click the ZIP → **Extract All** → extract to `C:\Users\<you>\Documents\`. You get a folder like `library_management-main`.
 
-(If Git *is* installed: `git clone https://github.com/<your-username>/librora.git` does the same.)
+(If Git *is* installed: `git clone https://github.com/Murari1104/library_management.git` does the same.)
 
 ### Step B — install Python without admin (only if `python --version` fails)
 
@@ -63,7 +63,7 @@ Download Python 3.12 from python.org. In the installer **tick "Add python.exe to
 
 ### Step C — one-time setup
 
-1. Open the `librora-main` folder.
+1. Open the `library_management-main` folder.
 2. Double-click **`setup.bat`**. It creates a private Python environment, installs the bundled packages, finds your SQL Server, and asks you to type **YES** to create the database with sample data.
 3. When it says *Setup complete*, double-click **`run.bat`**. The dashboard opens at **http://localhost:5000**.
 

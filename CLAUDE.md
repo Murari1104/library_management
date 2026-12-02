@@ -35,7 +35,7 @@ This exact setup has been tested end to end on SQL Server 2022 Express + ODBC Dr
 
 ## Setup procedure (run in this order)
 
-1. Get the repo (git clone, or GitHub "Download ZIP" if Git is unavailable).
+1. Get the repo: `git clone https://github.com/Murari1104/library_management.git` (or GitHub "Download ZIP" if Git is unavailable; the folder is then `library_management-main`).
 2. Verify the SQL Server engine is installed and running (see above).
 3. Run `setup_unattended.bat` from the repo root. It writes everything to `setup_log.txt`:
    finds a working Python 3.9+, creates `backend\.venv`, installs bundled wheels, runs
