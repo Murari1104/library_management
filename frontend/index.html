@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Librora · Reading Intelligence</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232f6fd6'/><path d='M9 8h4v13h10v3H9z' fill='white'/></svg>">
+
+  <!-- All libraries are stored locally in /vendor, so the app works offline -->
+  <link rel="stylesheet" href="/vendor/inter/inter.css">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><i class="bi bi-book-half"></i></div>
+      <div>
+        <div class="brand-name">LIBRORA</div>
+        <div class="brand-sub">Reading Intelligence</div>
+      </div>
+    </div>
+
+    <div class="nav-section">Insights</div>
+    <ul class="nav-list">
+      <li><a class="nav-link-l" href="#/overview" data-route="overview"><i class="bi bi-grid-1x2"></i>Overview</a></li>
+      <li><a class="nav-link-l" href="#/analytics" data-route="analytics"><i class="bi bi-bar-chart-line"></i>Reading Analytics</a></li>
+    </ul>
+
+    <div class="nav-section">Library</div>
+    <ul class="nav-list">
+      <li><a class="nav-link-l" href="#/members" data-route="members"><i class="bi bi-people"></i>Members</a></li>
+      <li><a class="nav-link-l" href="#/books" data-route="books"><i class="bi bi-journal-bookmark"></i>Book Inventory</a></li>
+      <li><a class="nav-link-l" href="#/categories" data-route="categories"><i class="bi bi-tags"></i>Categories</a></li>
+      <li><a class="nav-link-l" href="#/circulation" data-route="circulation"><i class="bi bi-arrow-left-right"></i>Issue &amp; Return<span class="nav-badge d-none" id="overdueBadge"></span></a></li>
+      <li><a class="nav-link-l" href="#/transactions" data-route="transactions"><i class="bi bi-clock-history"></i>Transaction History</a></li>
+    </ul>
+
+    <div class="nav-section">Developer</div>
+    <ul class="nav-list">
+      <li><a class="nav-link-l" href="#/sql" data-route="sql"><i class="bi bi-database"></i>SQL Explorer</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="conn-card" id="connCard">
+        <div class="conn-title"><span class="dot" id="connDot"></span><span id="connTitle">Connecting…</span></div>
+        <div class="conn-meta" id="connMeta">Microsoft SQL Server</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main">
+    <header class="topbar" id="topbar">
+      <button class="btn btn-ghost btn-icon menu-toggle" id="menuToggle" aria-label="Menu"><i class="bi bi-list fs-5"></i></button>
+      <div class="crumb">Librora / <b id="crumbTitle">Overview</b></div>
+      <div class="topbar-actions">
+        <span class="hint d-none d-md-inline" id="todayLabel"></span>
+        <button class="btn btn-light-x btn-sm" id="refreshBtn" title="Reload data from SQL Server"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+        <a class="btn btn-primary btn-sm" href="#/circulation"><i class="bi bi-plus-lg"></i> Issue book</a>
+      </div>
+    </header>
+
+    <section class="content">
+      <div id="view"></div>
+    </section>
+  </main>
+</div>
+
+<!-- Generic modal used by every form (filled in by JS) -->
+<div class="modal fade" id="formModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <form class="modal-content" id="formModalForm" novalidate>
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="formModalTitle">Form</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="formModalBody"></div>
+      <div class="modal-footer">
+        <div class="text-danger small me-auto" id="formModalError"></div>
+        <button type="button" class="btn btn-light-x" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="formModalSubmit">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Confirm dialog -->
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body p-4">
+        <h5 class="fw-bold mb-2" id="confirmTitle">Are you sure?</h5>
+        <p class="text-secondary mb-0" id="confirmText"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light-x" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmOk">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Member profile drawer -->
+<div class="offcanvas offcanvas-end profile" tabindex="-1" id="profileDrawer">
+  <div class="offcanvas-header">
+    <div id="profileHead" class="w-100"></div>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body" id="profileBody"></div>
+</div>
+
+<div class="toast-stack" id="toasts"></div>
+
+<script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="/vendor/chartjs/chart.umd.js"></script>
+
+<!-- App scripts (plain JavaScript, loaded in order) -->
+<script src="/js/api.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/charts.js"></script>
+<script src="/js/pages/overview.js"></script>
+<script src="/js/pages/analytics.js"></script>
+<script src="/js/pages/members.js"></script>
+<script src="/js/pages/books.js"></script>
+<script src="/js/pages/categories.js"></script>
+<script src="/js/pages/circulation.js"></script>
+<script src="/js/pages/transactions.js"></script>
+<script src="/js/pages/sql.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
