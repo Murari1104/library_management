@@ -21,4 +21,4 @@ Thumbs.db
 
 # Setup logs / local diagnostics
 *_log.txt
-diag.bat
+diag*.bat
